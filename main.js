@@ -7,24 +7,30 @@ let letters = userName.split("");
 let index = 0;
 
 let circleSize = 80; 
-let spacing = 50;   
+let spacing = 60; 
+
+let lastX = null;
+let lastY = null;
 
 function setup() {
-    createCanvas(windowWidth, windowHeight);
-    background(245);
-  
-    textAlign(CENTER, CENTER);
-    textSize(circleSize / 2);
-  }
+  createCanvas(windowWidth, windowHeight);
+  background(245);
 
-  function windowResized() {
-    resizeCanvas(windowWidth, windowHeight);
-    background(245);
-  }  
+  textAlign(CENTER, CENTER);
+  textSize(circleSize / 2);
+}
 
 function draw() {
-  if (dist(mouseX, mouseY, pmouseX, pmouseY) > spacing) {
-    fill(255, 0, 0, 120);
+ 
+  if (lastX === null) {
+    lastX = mouseX;
+    lastY = mouseY;
+  }
+
+ 
+  if (dist(mouseX, mouseY, lastX, lastY) >= spacing) {
+
+    fill(255, 0, 0, 120); 
     stroke(0);
     circle(mouseX, mouseY, circleSize);
 
@@ -34,5 +40,13 @@ function draw() {
 
     index++;
     if (index >= letters.length) index = 0;
+
+    lastX = mouseX;
+    lastY = mouseY;
   }
+}
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+  background(245);
 }
